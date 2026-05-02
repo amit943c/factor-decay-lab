@@ -306,4 +306,4 @@ Additional limitations:
 
 ## License
 
-MIT
+[MIT](LICENSE)
