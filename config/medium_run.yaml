@@ -1,0 +1,147 @@
+project:
+  name: factor-decay-lab
+  version: "0.1.0"
+
+universe:
+  source: "custom"
+  custom_tickers:
+    # Mega-cap Tech
+    - AAPL
+    - MSFT
+    - GOOGL
+    - AMZN
+    - META
+    - NVDA
+    - TSLA
+    # Financials
+    - JPM
+    - BAC
+    - GS
+    - MS
+    - V
+    - MA
+    # Healthcare
+    - JNJ
+    - UNH
+    - PFE
+    - ABBV
+    - LLY
+    - MRK
+    # Consumer
+    - PG
+    - KO
+    - PEP
+    - COST
+    - WMT
+    - HD
+    - MCD
+    - NKE
+    # Energy
+    - XOM
+    - CVX
+    - COP
+    # Industrials
+    - CAT
+    - HON
+    - UPS
+    - BA
+    - GE
+    # Communications & Media
+    - DIS
+    - NFLX
+    - CMCSA
+    # Semiconductors
+    - INTC
+    - AMD
+    - AVGO
+    - QCOM
+    # Utilities & REITs
+    - NEE
+    - SO
+    # Other diversified
+    - CSCO
+    - IBM
+    - CRM
+    - ORCL
+    - ADBE
+    - TXN
+    - LMT
+  benchmark: "SPY"
+
+dates:
+  start: "2015-01-01"
+  end: "2024-12-31"
+
+data:
+  cache_dir: "data/processed"
+  raw_dir: "data/raw"
+  format: "parquet"
+  adjust_prices: true
+
+factors:
+  enabled:
+    - momentum_3m
+    - momentum_12m
+    - trend_ma200
+    - reversal_5d
+    - volatility_realized
+    - liquidity_dollar_volume
+
+  normalization: "zscore"
+  winsorize_limits: [0.01, 0.99]
+
+forward_returns:
+  horizons: [1, 5, 10, 21, 42, 63]
+
+decay:
+  rolling_window: 252
+  ic_method: "spearman"
+  quantiles: 5
+  half_life_methods:
+    - autocorrelation
+    - ic_decay
+    - spread_decay
+
+portfolio:
+  rebalance_frequency: "monthly"
+  top_n: 10
+  long_short: true
+  transaction_cost_bps: 10
+  slippage_bps: 5
+
+regimes:
+  bull_bear:
+    method: "sma"
+    sma_window: 200
+  volatility:
+    method: "realized"
+    window: 63
+    high_threshold_percentile: 75
+    low_threshold_percentile: 25
+  crisis:
+    drawdown_threshold: -0.20
+
+analytics:
+  rolling_sharpe_window: 126
+  rolling_cagr_window: 252
+  annualization_factor: 252
+
+visualization:
+  style: "seaborn-v0_8-whitegrid"
+  figsize: [12, 6]
+  dpi: 150
+  save_format: "png"
+  color_palette: "muted"
+  dark_theme: false
+
+output:
+  charts_dir: "outputs/charts"
+  tables_dir: "outputs/tables"
+  reports_dir: "outputs/reports"
+  save_charts: true
+  save_tables: true
+  generate_reports: true
+
+logging:
+  level: "INFO"
+  file: "outputs/factor_decay_lab.log"

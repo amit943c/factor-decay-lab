@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environment
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Data (large files)
+data/processed/*.parquet
+data/processed/*.pkl
+
+# Outputs (regeneratable)
+outputs/charts/*.png
+outputs/tables/*.csv
+outputs/reports/*.md
+outputs/*.log
+
+# Matplotlib cache
+.mplcache/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Pytest
+.pytest_cache/
+.coverage
+htmlcov/

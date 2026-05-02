@@ -1,0 +1,97 @@
+project:
+  name: factor-decay-lab
+  version: "0.1.0"
+
+universe:
+  source: "sp500"
+  custom_tickers: []
+  sp500_csv: "data/raw/sp500_tickers.csv"
+  benchmark: "SPY"
+
+dates:
+  start: "2005-01-01"
+  end: "2024-12-31"
+
+data:
+  cache_dir: "data/processed"
+  raw_dir: "data/raw"
+  format: "parquet"
+  adjust_prices: true
+
+factors:
+  enabled:
+    - momentum_1m
+    - momentum_3m
+    - momentum_6m
+    - momentum_12m
+    - trend_ma50
+    - trend_ma200
+    - trend_crossover
+    - reversal_5d
+    - reversal_rsi
+    - volatility_realized
+    - volatility_downside
+    - liquidity_dollar_volume
+    - liquidity_relative_volume
+    - composite_equal
+    - composite_momentum
+    - composite_defensive
+
+  normalization: "zscore"
+  winsorize_limits: [0.005, 0.995]
+
+forward_returns:
+  horizons: [1, 5, 10, 21, 42, 63, 126]
+
+decay:
+  rolling_window: 504  # ~2 years
+  ic_method: "spearman"
+  quantiles: 10
+  half_life_methods:
+    - autocorrelation
+    - ic_decay
+    - spread_decay
+
+portfolio:
+  rebalance_frequency: "weekly"
+  top_n: 50
+  long_short: true
+  transaction_cost_bps: 15
+  slippage_bps: 10
+
+regimes:
+  bull_bear:
+    method: "sma"
+    sma_window: 200
+  volatility:
+    method: "realized"
+    window: 63
+    high_threshold_percentile: 75
+    low_threshold_percentile: 25
+  crisis:
+    drawdown_threshold: -0.15
+
+analytics:
+  rolling_sharpe_window: 252
+  rolling_cagr_window: 504
+  annualization_factor: 252
+
+visualization:
+  style: "seaborn-v0_8-whitegrid"
+  figsize: [14, 7]
+  dpi: 200
+  save_format: "png"
+  color_palette: "muted"
+  dark_theme: false
+
+output:
+  charts_dir: "outputs/charts"
+  tables_dir: "outputs/tables"
+  reports_dir: "outputs/reports"
+  save_charts: true
+  save_tables: true
+  generate_reports: true
+
+logging:
+  level: "DEBUG"
+  file: "outputs/factor_decay_lab.log"

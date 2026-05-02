@@ -1,0 +1,69 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "factor-decay-lab"
+version = "0.1.0"
+description = "Research-grade platform for measuring factor signal decay, half-life estimation, and regime instability in equity factor strategies."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+authors = [
+    {name = "Factor Decay Lab Contributors"},
+]
+keywords = ["quantitative-finance", "factor-investing", "signal-decay", "half-life", "backtesting"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Financial and Insurance Industry",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Office/Business :: Financial :: Investment",
+]
+
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "scipy>=1.10",
+    "statsmodels>=0.14",
+    "yfinance>=0.2.18",
+    "pyarrow>=12.0",
+    "matplotlib>=3.7",
+    "seaborn>=0.12",
+    "plotly>=5.14",
+    "streamlit>=1.24",
+    "pyyaml>=6.0",
+    "click>=8.1",
+    "tqdm>=4.65",
+    "tabulate>=0.9",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.3",
+    "pytest-cov>=4.1",
+    "ruff>=0.1",
+]
+
+[project.urls]
+Repository = "https://github.com/amit943c/factor-decay-lab"
+
+[project.scripts]
+factor-decay-lab = "main:main"
+
+[tool.setuptools.packages.find]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E501"]
